@@ -36,7 +36,7 @@ describe('Notified', () => {
     Notified.addNotified('c')
 
     expect(fs.readFileSync(file, 'utf8')).toBe('["a","b","c"]')
-    expect(fs.existsSync(`${file}.tmp`)).toBe(false)
+    expect(fs.readdirSync(dir)).toEqual(['notified.json'])
   })
 
   test('keeps the existing file intact when a write is interrupted', () => {
@@ -55,6 +55,7 @@ describe('Notified', () => {
     }).toThrow('disk full')
 
     expect(fs.readFileSync(file, 'utf8')).toBe('["a","b"]')
+    expect(fs.readdirSync(dir)).toEqual(['notified.json'])
     expect(Notified.isNotified('a')).toBe(true)
   })
 

@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { PATH } from './config'
+import { writeJsonAtomicSync } from '@book000/node-utils'
 
 export class Notified {
   public static isFirst(): boolean {
@@ -15,10 +16,7 @@ export class Notified {
     const path = PATH.notified
     const json = Notified.load(path)
     json.push(eventCode)
-    // 書き込み中断で元ファイルが壊れないよう、一時ファイル経由で置き換える
-    const tmpPath = `${path}.tmp`
-    fs.writeFileSync(tmpPath, JSON.stringify(json))
-    fs.renameSync(tmpPath, path)
+    writeJsonAtomicSync(path, json)
   }
 
   /**
