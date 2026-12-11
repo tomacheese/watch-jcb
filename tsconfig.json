@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "es2020",
-    "module": "es2015",
-    "moduleResolution": "bundler",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "lib": ["ESNext", "esnext.AsyncIterable", "DOM"],
     "rootDir": "./src",
     "outDir": "./dist",

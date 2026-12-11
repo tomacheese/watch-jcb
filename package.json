@@ -19,14 +19,15 @@
     "test": "jest",
     "lint:prettier": "prettier --check src",
     "lint:eslint": "eslint . -c eslint.config.mjs",
-    "lint:tsc": "tsc",
+    "lint:tsc": "tsc --noEmit",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
     "fix:prettier": "prettier --write src",
     "preinstall": "npx only-allow pnpm",
-    "start": "tsx ./src/main.ts",
+    "start": "node dist/main.js",
     "dev": "tsx watch ./src/main.ts",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
-    "fix": "run-s fix:prettier fix:eslint"
+    "fix": "run-s fix:prettier fix:eslint",
+    "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
     "@book000/eslint-config": "1.18.13",
@@ -34,9 +35,7 @@
     "@types/jest": "30.0.0",
     "@types/node": "26.6.11",
     "ajv": "8.20.0",
-    "cheerio": "1.2.0",
     "eslint": "10.16.0",
-    "iconv-lite": "0.7.3",
     "jest": "30.5.2",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
@@ -57,7 +56,12 @@
       ".+\\.ts$": [
         "ts-jest",
         {
-          "tsconfig": "tsconfig.json"
+          "tsconfig": "tsconfig.json",
+          "diagnostics": {
+            "ignoreCodes": [
+              151002
+            ]
+          }
         }
       ]
     },
@@ -67,6 +71,8 @@
   },
   "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369",
   "dependencies": {
-    "@book000/node-utils": "1.27.10"
+    "@book000/node-utils": "1.27.10",
+    "cheerio": "1.2.0",
+    "iconv-lite": "0.7.3"
   }
 }
