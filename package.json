@@ -30,7 +30,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.18.13",
+    "@book000/eslint-config": "1.18.14",
     "@types/cheerio": "1.0.0",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.11",
