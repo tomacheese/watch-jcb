@@ -31,10 +31,15 @@ services:
 
 ```bash
 pnpm install
+pnpm build
 pnpm start
 ```
 
-`pnpm start` は 1 回だけ確認して終了します。定期的に実行する場合は cron などから呼び出してください。
+`pnpm build` で TypeScript を `dist/` にコンパイルし、`pnpm start` はコンパイル済みの `dist/main.js` を `node` で 1 回だけ実行して終了します。`start` は自動でビルドしないため、ソースを変更したら先に `pnpm build` を実行してください。定期的に実行する場合は cron などから呼び出してください。
+
+開発時は `pnpm dev` で、ソースを `tsx` で直接実行して変更を監視できます。
+
+Docker イメージは multi-stage でビルドします。builder ステージで `tsc` によりコンパイルし、実行用ステージには本番依存とコンパイル済みの JS だけを含めて `node` で実行します。Dockerfile の pnpm イメージのタグは `package.json` の `packageManager` と一致させる必要があり、テスト (`src/dockerfile-pnpm.test.ts`) で検証しています。
 
 ## 設定
 
