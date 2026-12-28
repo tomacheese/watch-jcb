@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@book000/node-utils':
-        specifier: 1.27.27
-        version: 1.27.27
+        specifier: 1.27.30
+        version: 1.27.30
       cheerio:
         specifier: 1.2.0
         version: 1.2.0
@@ -407,8 +407,8 @@ packages:
     peerDependencies:
       eslint: ^10.4.0
 
-  '@book000/node-utils@1.27.27':
-    resolution: {integrity: sha512-v6OV0tqgngIf+3Q0hygFppSune2rcQhnvye6UCdRwf0OwuUlxeYXg3rgQbE95RWIEW3iMwAbNx+34o2M86dkxA==}
+  '@book000/node-utils@1.27.30':
+    resolution: {integrity: sha512-HtnbARUvO/MEOyhe2L+tUlVSxf5tC6jLDm2heE/um8PGVXQjlfapKvOqXilkoXLqDHODlrhhNCVO4o5cXsACvg==}
 
   '@cacheable/memory@2.2.2':
     resolution: {integrity: sha512-3hVfIqv0zB6W6TmFQS/O5qJY5G/PHpIFWn97VJso4m/GhjQra3X5Pwr7ST1e2QH5I0XBVCY55IK4ZvaP/HO1qw==}
@@ -3080,7 +3080,7 @@ snapshots:
       - tsrs
       - typescript
 
-  '@book000/node-utils@1.27.27':
+  '@book000/node-utils@1.27.30':
     dependencies:
       '@sentry/node': 11.29.0
       cycle: 1.0.3
